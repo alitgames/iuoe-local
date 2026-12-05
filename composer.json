@@ -1,6 +1,6 @@
 {
-    "name": "andrey-lit/forecast-app",
-    "description": "Simple forecast app",
+    "name": "alitgames/iuoe-local",
+    "description": "Simple 5 days forecast application",
     "type": "project",
     "license": "proprietary",
     "autoload": {
