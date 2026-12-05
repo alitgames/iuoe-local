@@ -34,3 +34,5 @@ API used: https://www.weatherapi.com/
 Public directory - public/ 
 
 Database queries - _doc/sql/sql.sql
+
+Programming stack: Apache server, Mysql database, PHP (no frameworks), Smarty template engine, JS, JQuery
