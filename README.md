@@ -2,22 +2,14 @@
 
 "Always Sunny Forecast" is a simple 5 dyas forecast application.
 
-# ForecastWeb application for IUOE Local
-
-API used: https://www.weatherapi.com/
-
-Entry point directory - public/ 
-
-Database queries in the file - _doc/sql/sql.sql
-
 # Demo user login Info
 
 Application login - DemoUser
 Password: password!
 
-A user stays logged in for 10 minutes if not active (see Session Model)
+A user stays logged in for 10 minutes if not active
 
-# Demo/ Screenshots
+# Screenshots
 
 1. Login Page
 
@@ -34,3 +26,11 @@ A user stays logged in for 10 minutes if not active (see Session Model)
 4. Location selected or user logged in again
 
 ![user logged again](public/assets/img/screenshots/home_page_user_logged_again.png)
+
+# Dev info
+
+API used: https://www.weatherapi.com/
+
+Public directory - public/ 
+
+Database queries - _doc/sql/sql.sql
