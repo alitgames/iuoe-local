@@ -20,6 +20,12 @@ final class CookieManager
 
     public function setSessionCookie(int $identity, int $timeStamp): string
     {
+        if (true !== Validation::validate($timeStamp, 'int', 32536771199, 0)) {
+            return '';
+        }
+        if (true !== Validation::validate($identity, 'int', 4294967294, 1)) {
+            return '';
+        }
         $rawCookie = sprintf('%s##%s', $identity, date('Y-m-d-H-i-s'));
         $cookieHash = md5($rawCookie);
 

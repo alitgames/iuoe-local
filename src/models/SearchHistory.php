@@ -18,9 +18,10 @@ final class SearchHistory extends DataBaseAbstract
 
     public function getLocationCodeByUserId(int $userId): ?int
     {
-        if (empty($userId)) {
+        if (true !== Validation::validate($userId, 'int', 4294967294, 1)) {
             return null;
         }
+
         $result = $this->select(self::LOCATION_CODE_FIELD, sprintf('%s=%s', self::USER_ID_FIELD, $userId));
 
         if (empty($result)) {
@@ -31,7 +32,10 @@ final class SearchHistory extends DataBaseAbstract
 
     public function storeLocationSearch(int $locationCode, int $userId): void
     {
-        if (true !== Validation::validate($locationCode, 'int', 999999999, 0)) {
+        if (true !== Validation::validate($locationCode, 'int', 4294967294, 1)) {
+            return;
+        }
+        if (true !== Validation::validate($userId, 'int', 4294967294, 1)) {
             return;
         }
         //check if a record exists

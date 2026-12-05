@@ -16,9 +16,10 @@ final class User extends DataBaseAbstract
 
     public function getUserNameById(int $id): string
     {
-        if (empty($id) || !is_numeric($id)) {
+        if (true !== Validation::validate($id, 'int', 4294967294, 1)) {
             return '';
         }
+
         $result = $this->select(self::LOGIN_FIELD, sprintf('%s=%s', self::ID_FIELD, $id));
 
         if (empty($result)) {
@@ -35,6 +36,7 @@ final class User extends DataBaseAbstract
         ) {
             return false;
         }
+        //TODO login validation here
 
         $fields = [
             self::ID_FIELD,

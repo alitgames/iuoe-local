@@ -27,6 +27,10 @@ final class Session extends DataBaseAbstract
     {
         $this->deleteExpiredSessions();
 
+        if (true !== Validation::validate($identity, 'int', 4294967294, 1)) {
+            return;
+        }
+
         // set cookie
         $cookie = new CookieManager();
         $cookieHash = $cookie->setSessionCookie($identity, $this->getDBServerDateTimestamp());

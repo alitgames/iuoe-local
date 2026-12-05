@@ -4,54 +4,44 @@ $smarty = new SmartyFront();
 // cache off
 $smarty->setCaching(0);
 
-$welcomMessage = '';
 $locationMessage = 'Please start searching for a city';
 $displayUpdateButton = false;
 $currentForecastContent = '';
 $forecastContent = '';
+$forcastDataRaw = false;
 
 // get user data
 $cookie = new CookieManager();
-$userId = $cookie->getLoggedUserId();
-$user = new User();
-$userName = $user->getUserNameById($userId);
+if ($userId = $cookie->getLoggedUserId()) {
+  $user = new User();
+  $userName = $user->getUserNameById($userId);
+}
 
 // get location code
-$locationCode = '';
+$locationCodes = [
+  'request' => null,
+  'history' => null
+];
 if (isset($_GET['q']) && intval($_GET['q'])) {
-  $locationCode = intval($_GET['q']);
+  $locationCodes['request'] = intval($_GET['q']);
 }
+
 // get last search location code
 $searchHistory = new SearchHistory();
-$lastSearchLocationCode = $searchHistory->getLocationCodeByUserId($userId);
+$locationCodes['history'] = $searchHistory->getLocationCodeByUserId($userId);
 
-// set locationCode if empty request and history exists
-if (!$locationCode && $lastSearchLocationCode) {
-  $locationCode = $lastSearchLocationCode;
-}
-
-if ($locationCode) {
-  $forcast = new ForecastClient();
-
-  if (false !== ($forcastData = $forcast->sendRequiest($locationCode))) {
-    $locationMessage = sprintf('%s, %s, %s', $forcastData['location']['name'], $forcastData['location']['region'] ?: '', $forcastData['location']['country']);
-    $currentForecastContent = $forcast->prepareCurrentData($forcastData['current']);
-    $forecastContent = $forcast->prepareForecastData($forcastData['forecast']['forecastday']);
+// request forcast data
+$forcast = new ForecastClient();
+foreach ($locationCodes as $locationCode) {
+  if ($locationCode !== null && ($forcastDataRaw = $forcast->sendRequiest($locationCode)) !== false) {
+    $locationMessage = sprintf('%s, %s, %s', $forcastDataRaw['location']['name'], $forcastDataRaw['location']['region'] ?: '', $forcastDataRaw['location']['country']);
+    $currentForecastContent = $forcast->prepareCurrentData($forcastDataRaw['current']);
+    $forecastContent = $forcast->prepareForecastData($forcastDataRaw['forecast']['forecastday']);
     $searchHistory->storeLocationSearch($locationCode, $userId);
 
     $displayUpdateButton = true;
-
-  } elseif ($lastSearchLocationCode && false !== ($forcastData = $forcast->sendRequiest($lastSearchLocationCode))) {
-    $locationMessage = sprintf('%s, %s, %s', $forcastData['location']['name'], $forcastData['location']['region'] ?: '', $forcastData['location']['country']);
-    $currentForecastContent = $forcast->prepareCurrentData($forcastData['current']);
-    $forecastContent = $forcast->prepareForecastData($forcastData['forecast']['forecastday']);
-    $searchHistory->storeLocationSearch($locationCode, $userId);
-
-    $displayUpdateButton = true;
+    break;
   }
-
-} else {
-  $welcomMessage = 'Welcome to Always Sunny Forecast!';
 }
 
 // settings for html head (not imortant for this app)
@@ -59,6 +49,7 @@ $title = 'Always Sunny Forecast | Home page';
 $description = 'Always Sunny Forecast is a simple forecast application.';
 $keywords = 'forcast, weather';
 
+// add js
 $js = [
   JS_PATH . 'global.min.js',
   JS_PATH . 'city-search.min.js',
@@ -67,7 +58,7 @@ $js = [
 
 $smarty->assign('title', $title);
 $smarty->assign('displayUpdateButton', $displayUpdateButton);
-$smarty->assign('welcomMessage', $welcomMessage);
+$smarty->assign('welcomMessage', !$forcastDataRaw ? 'Welcome to Always Sunny Forecast!' : '');
 $smarty->assign('userName', $userName);
 $smarty->assign('displayLogoutButton', true);
 $smarty->assign('locationMessage', $locationMessage);

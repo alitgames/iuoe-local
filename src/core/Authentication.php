@@ -2,18 +2,18 @@
 declare(strict_types=1);
 final class Authentication
 {
-    public static function verify(): bool
+    public static function verify(): string|false
     {
         $session = new Session();
         // check if logging out first
         if (isset($_POST['submit']) && $_POST['submit'] === 'Logout') {
             $session->logOut();
-            return false;
+            return 'logged_out';
         }
 
         // verify session
         if ($session->verifySession()) {
-            return true;
+            return 'verified';
         }
 
         //verify user and init session
@@ -24,9 +24,7 @@ final class Authentication
         ) {
 
             $session->initSession($userId);
-
-            header("Location: " . $_SERVER['REQUEST_URI']);
-            exit;
+            return 'logged_in';
         }
 
         return false;
