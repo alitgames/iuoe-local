@@ -16,7 +16,7 @@ INSERT INTO `user` (`login`, `password_hash`, `active`, `created_on`)
  VALUES ('DemoUser', '$2y$12$.snRzgKHGZ/JeS6gmVDB3eKDzUTO7mrswCs/7GfYgszxZuPcgGVp.', 1, NOW());
 
 CREATE TABLE search_history (
-    id tinyint PRIMARY KEY AUTO_INCREMENT,
+    id int PRIMARY KEY AUTO_INCREMENT,
     user_id int UNSIGNED NOT NULL,
     location_code MEDIUMINT UNSIGNED NOT NULL,
     updated_on DATETIME default NULL
