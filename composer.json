@@ -1,0 +1,27 @@
+{
+    "name": "andrey-lit/forecast-app",
+    "description": "Simple forecast app",
+    "type": "project",
+    "license": "proprietary",
+    "autoload": {
+        "files": [
+            "config/path.php"
+        ],
+        "psr-4": {
+            "": "src/"
+        },
+        "classmap": [
+            "src/models",
+            "src/core",
+            "src/pages"
+        ]
+    },
+    "authors": [
+        {
+            "name": "Andrey Litviakov"
+        }
+    ],
+    "require": {
+        "smarty/smarty": "^5.9"
+    }
+}
