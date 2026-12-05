@@ -7,10 +7,8 @@ final class ForecastClient extends ClientAbstract
     // some params used to limit data, but don't work. Ex:current_fields,day_fields
     protected array $params = [
         'days' => '5',
-        'current_fields' => 'temp_c,wind_kph,temp_c,last_updated,humidity,condition,feelslike_c,chance_of_rain,
-chance_of_snow,vis_km',
-        'day_fields' => 'temp_c,wind_kph,temp_c,last_updated,humidity,condition,feelslike_c,chance_of_rain,
-chance_of_snow,vis_km',
+        'current_fields' => 'temp_c,wind_kph,temp_c,last_updated,humidity,condition,feelslike_c,vis_km',
+        'day_fields' => 'temp_c,wind_kph,temp_c,last_updated,humidity,condition,feelslike_c,vis_km',
         'aqi' => 'no',
         'pollen' => 'no'
     ];
