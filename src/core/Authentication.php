@@ -2,7 +2,7 @@
 declare(strict_types=1);
 final class Authentication
 {
-    public static function verify(): string|false
+    public static function authenticate(): string|false
     {
         $session = new Session();
         // check if logging out first

@@ -1,7 +1,7 @@
 <?php
 require_once __DIR__ . '/../vendor/autoload.php';
 
-switch (Authentication::verify()) {
+switch (Authentication::authenticate()) {
   case 'verified':
     require_once ROOT . '/src/pages/home.php';
     break;
